@@ -120,7 +120,10 @@ export default function DailyReportPage() {
                                   <span className="font-bold text-purple-400">{index + 1}.</span>
                                   <span>{item.sourceLabel}</span>
                                 </div>
-                                <div className="text-sm font-bold text-white">{item.chineseTitle}</div>
+                                <div className="text-sm font-bold text-white break-words">{item.chineseTitle !== item.title ? item.chineseTitle : item.title}</div>
+                                {item.chineseTitle !== item.title && (
+                                  <div className="mt-1 text-xs text-slate-500">{item.title}</div>
+                                )}
                                 <div className="mt-1 line-clamp-2 text-xs text-slate-400">{item.summary}</div>
                               </a>
                             ))}
