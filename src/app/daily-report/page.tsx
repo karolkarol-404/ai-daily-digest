@@ -7,7 +7,7 @@ import { useNews } from '@/hooks/useNews'
 import { useAiDailySummary } from '@/hooks/useAiSummary'
 import { CATEGORY_CONFIG, NewsCategory } from '@/types'
 import { LoadingState, ErrorState, EmptyState } from '@/components/States'
-import ParticleBackground from '@/components/ParticleBackground'
+import MazeBackground from '@/components/MazeBackground'
 
 const CATEGORY_ORDER: NewsCategory[] = ['product', 'industry', 'opensource', 'research']
 
@@ -33,7 +33,7 @@ export default function DailyReportPage() {
 
   return (
     <div className="relative min-h-screen">
-      <ParticleBackground />
+      <MazeBackground />
       
       <div className="relative z-10">
         <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">

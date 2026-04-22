@@ -87,9 +87,9 @@ function generateLocalDailySummary(items: NewsItem[]): string {
 
   const topItems = items.slice(0, 5)
   const lines = topItems.map((item, idx) => {
-    const summary = getDisplaySummary(item).slice(0, 80)
+    const summary = getDisplaySummary(item).slice(0, 120)
     const title = item.chineseTitle !== item.title ? item.chineseTitle : item.title
-    return `${idx + 1}. ${title}${summary ? '：' + summary : ''}`
+    return `${idx + 1}. ${title}\n${summary ? summary : ''}`
   })
 
   return `今日 AI 热点（共 ${items.length} 条）：\n\n${lines.join('\n\n')}`

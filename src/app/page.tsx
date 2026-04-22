@@ -8,7 +8,7 @@ import CategoryFilter from '@/components/CategoryFilter'
 import NewsCard from '@/components/NewsCard'
 import DailySummary from '@/components/DailySummary'
 import NewsDetailModal from '@/components/NewsDetailModal'
-import ParticleBackground from '@/components/ParticleBackground'
+import MazeBackground from '@/components/MazeBackground'
 import { LoadingState, ErrorState, EmptyState } from '@/components/States'
 import { useNews } from '@/hooks/useNews'
 import { useBookmarks } from '@/hooks/useBookmarks'
@@ -32,7 +32,7 @@ export default function Home() {
   } = useNews()
 
   const { bookmarks, toggleBookmark, isBookmarked } = useBookmarks()
-  const { dark, toggle: toggleDark } = useDarkMode()
+  const { dark, toggle: toggleDark, mounted } = useDarkMode()
   const [showBookmarks, setShowBookmarks] = useState(false)
   const [selectedItem, setSelectedItem] = useState<NewsItem | null>(null)
   const [autoRefreshOn, setAutoRefreshOn] = useState(false)
@@ -91,7 +91,7 @@ export default function Home() {
 
   return (
     <div className="relative min-h-screen">
-      <ParticleBackground />
+      <MazeBackground />
       
       <div className="relative z-10">
         <Navbar
