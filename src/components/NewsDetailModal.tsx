@@ -56,13 +56,13 @@ export default function NewsDetailModal({
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
       <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative z-10 w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl glass-strong shadow-2xl">
+      <div className="relative z-10 w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl glass shadow-2xl">
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 px-6 py-4">
           <div className="flex items-center gap-2">
-            <span className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${sourceConfig.color}`}>
+            <span className={`tech-badge ${sourceConfig.color}`}>
               {sourceConfig.icon} {sourceConfig.label}
             </span>
-            <span className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${categoryConfig.color}`}>
+            <span className={`tech-badge ${categoryConfig.color}`}>
               {categoryConfig.icon} {categoryConfig.label}
             </span>
             {isNewItem(item.publishedAt) && (
@@ -105,19 +105,19 @@ export default function NewsDetailModal({
             )}
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <div className="tech-card p-5">
             <p className="text-sm font-bold text-slate-300 mb-2">内容摘要</p>
               <p className="text-sm text-slate-400 leading-relaxed">
               {displaySummary}
               </p>
             </div>
 
-          <div className="rounded-2xl border border-purple-500/20 bg-gradient-to-br from-purple-500/10 to-violet-500/10 p-5">
+          <div className="tech-card border-blue-500/20 bg-gradient-to-br from-blue-500/10 to-cyan-500/10 p-5">
             <div className="mb-3 flex items-center gap-2">
-              <Bot className="h-5 w-5 text-purple-400" />
-              <span className="text-sm font-bold text-purple-300">AI 中文解读</span>
+              <Bot className="h-5 w-5 text-blue-400" />
+              <span className="text-sm font-bold text-blue-300">AI 中文解读</span>
               {provider && (
-                <span className="rounded-full bg-purple-500/20 px-2 py-0.5 text-[10px] font-bold text-purple-300">
+                <span className="rounded-full bg-blue-500/20 px-2 py-0.5 text-[10px] font-bold text-blue-300">
                   {provider === 'ai' ? '模型生成' : '规则摘要'}
                 </span>
               )}
@@ -125,7 +125,7 @@ export default function NewsDetailModal({
             <p className="whitespace-pre-line text-sm leading-7 text-slate-300">
               {loading ? (
                 <span className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 animate-pulse text-purple-400" />
+                  <Sparkles className="h-4 w-4 animate-pulse text-blue-400" />
                   正在生成中文解读...
                 </span>
               ) : (
@@ -139,7 +139,7 @@ export default function NewsDetailModal({
               {item.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-lg bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-400 ring-1 ring-white/10"
+                  className="tech-badge"
                 >
                   #{tag}
                 </span>
@@ -152,7 +152,7 @@ export default function NewsDetailModal({
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-purple-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-purple-500/30 transition-all hover:scale-[1.02] hover:shadow-purple-500/50"
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-blue-500/30 transition-all hover:scale-[1.02] hover:shadow-blue-500/50"
             >
               <ExternalLink className="h-4 w-4" />
               阅读原文
@@ -162,7 +162,7 @@ export default function NewsDetailModal({
               onClick={() => onToggleBookmark(item.id)}
               className={`flex items-center justify-center rounded-xl px-4 py-3 transition-all hover:scale-105 ${
                 isBookmarked
-                  ? 'bg-purple-500/20 text-purple-400'
+                  ? 'bg-blue-500/20 text-blue-400'
                   : 'bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white'
               }`}
               title={isBookmarked ? '取消收藏' : '收藏'}

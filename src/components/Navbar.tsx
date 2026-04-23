@@ -35,7 +35,7 @@ export default function Navbar({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 via-purple-500 to-fuchsia-500 shadow-lg shadow-purple-500/30">
+            <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 shadow-lg shadow-blue-500/30">
               <Sparkles className="h-5 w-5 text-white" />
               <div className="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-cyan-400 animate-pulse" />
             </div>
@@ -66,16 +66,14 @@ export default function Navbar({
 
             <button
               onClick={onToggleBookmarks}
-              className={`group flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium transition-all ${
-                showBookmarks
-                  ? 'bg-gradient-to-r from-violet-500/20 to-purple-500/20 text-purple-300 ring-1 ring-purple-500/30'
-                  : 'text-slate-300 hover:bg-white/10 hover:text-white'
+              className={`tech-button ${
+                showBookmarks ? 'tech-button-active' : ''
               }`}
             >
               <BookOpen className="h-4 w-4 transition-transform group-hover:scale-110" />
               <span className="hidden sm:inline">收藏</span>
               {bookmarkCount > 0 && (
-                <span className="rounded-full bg-purple-500/30 px-1.5 py-0.5 text-[10px]">{bookmarkCount}</span>
+                <span className="rounded-full bg-blue-500/30 px-1.5 py-0.5 text-[10px]">{bookmarkCount}</span>
               )}
             </button>
 
@@ -110,7 +108,7 @@ export default function Navbar({
             <button
               onClick={onRefresh}
               disabled={loading}
-              className="group flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium text-slate-300 transition-all hover:bg-white/10 hover:text-white disabled:opacity-50"
+              className="tech-button"
             >
               <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : 'transition-transform group-hover:rotate-180'}`} />
               <span className="hidden sm:inline">刷新</span>

@@ -42,10 +42,10 @@ export default function NewsCard({ item, isBookmarked, onToggleBookmark, onOpenD
   return (
     <article
       onClick={() => onOpenDetail(item)}
-      className="group relative cursor-pointer overflow-hidden rounded-2xl glass glow-hover transition-all duration-500 hover:scale-[1.02] hover:border-purple-500/30"
+      className="tech-card glow-hover transition-all duration-500 hover:scale-[1.02]"
       style={{ animationDelay: `${index * 50}ms` }}
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-violet-500/5 via-transparent to-fuchsia-500/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-transparent to-cyan-500/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
       {fresh && (
         <div className="absolute right-3 top-3 z-10 flex items-center gap-1 rounded-full bg-gradient-to-r from-red-500 to-rose-500 px-2.5 py-1 text-[10px] font-bold text-white shadow-lg shadow-red-500/30 animate-pulse">
@@ -67,10 +67,10 @@ export default function NewsCard({ item, isBookmarked, onToggleBookmark, onOpenD
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent" />
           <div className="absolute bottom-3 left-3 right-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-bold uppercase tracking-wider ${sourceConfig.color}`}>
+              <span className={`tech-badge ${sourceConfig.color}`}>
                 {sourceConfig.icon} {sourceConfig.label}
               </span>
-              <span className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-bold uppercase tracking-wider ${categoryConfig.color}`}>
+              <span className={`tech-badge ${categoryConfig.color}`}>
                 {categoryConfig.icon} {categoryConfig.label}
               </span>
               {isGitHub && item.score && (
@@ -86,10 +86,10 @@ export default function NewsCard({ item, isBookmarked, onToggleBookmark, onOpenD
       <div className="relative p-5">
         {!hasImage && (
           <div className="mb-3 flex flex-wrap items-center gap-2">
-            <span className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-bold uppercase tracking-wider ${sourceConfig.color}`}>
+            <span className={`tech-badge ${sourceConfig.color}`}>
               {sourceConfig.icon} {sourceConfig.label}
             </span>
-            <span className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-bold uppercase tracking-wider ${categoryConfig.color}`}>
+            <span className={`tech-badge ${categoryConfig.color}`}>
               {categoryConfig.icon} {categoryConfig.label}
             </span>
             {isGitHub && item.score && (
@@ -105,7 +105,7 @@ export default function NewsCard({ item, isBookmarked, onToggleBookmark, onOpenD
           </div>
         )}
 
-        <h3 className="mb-2 text-base font-bold text-white transition-colors group-hover:text-purple-300 line-clamp-2">
+        <h3 className="mb-2 text-base font-bold text-white transition-colors group-hover:text-blue-300 line-clamp-2">
           {item.chineseTitle !== `[EN] ${item.title}` ? item.chineseTitle : item.title}
         </h3>
 
@@ -119,7 +119,7 @@ export default function NewsCard({ item, isBookmarked, onToggleBookmark, onOpenD
           {item.tags.slice(0, 4).map((tag) => (
             <span
               key={tag}
-              className="rounded-md bg-white/5 px-2 py-1 text-[11px] font-medium text-slate-400 ring-1 ring-white/10 transition-colors hover:bg-purple-500/20 hover:text-purple-300 hover:ring-purple-500/30"
+              className="tech-badge hover:bg-blue-500/20 hover:text-blue-300 hover:ring-blue-500/30"
             >
               #{tag}
             </span>
@@ -143,7 +143,7 @@ export default function NewsCard({ item, isBookmarked, onToggleBookmark, onOpenD
               }}
               className={`rounded-lg p-2 transition-all hover:scale-110 ${
                 isBookmarked
-                  ? 'bg-purple-500/20 text-purple-400'
+                  ? 'bg-blue-500/20 text-blue-400'
                   : 'text-slate-500 hover:bg-white/10 hover:text-white'
               }`}
               title={isBookmarked ? '取消收藏' : '收藏'}

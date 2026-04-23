@@ -28,8 +28,8 @@ export default function SourceTabs({ active, onChange, counts }: SourceTabsProps
           onClick={() => onChange(tab.key)}
           className={`relative flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-medium transition-all ${
             active === tab.key
-              ? 'bg-gradient-to-r from-violet-500 to-purple-600 text-white shadow-lg shadow-purple-500/25'
-              : 'text-slate-400 hover:text-white hover:bg-white/5'
+              ? 'tech-button-active'
+              : 'tech-button'
           }`}
         >
           <span className="text-base">{tab.icon}</span>

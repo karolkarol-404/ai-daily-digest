@@ -39,7 +39,7 @@ export default function DailyReportPage() {
         <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
           <div className="mb-8 flex items-center justify-between gap-3">
             <div>
-              <Link href="/" className="mb-3 inline-flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-purple-400">
+              <Link href="/" className="mb-3 inline-flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-blue-400">
                 <ArrowLeft className="h-4 w-4" />
                 返回首页
               </Link>
@@ -50,7 +50,7 @@ export default function DailyReportPage() {
             <button
               onClick={handleCopy}
               disabled={!summary}
-              className="group inline-flex items-center gap-2 rounded-xl bg-white/5 px-5 py-3 text-sm font-bold text-slate-300 ring-1 ring-white/10 transition-all hover:bg-white/10 hover:text-white hover:ring-purple-500/30 disabled:opacity-50"
+              className="group inline-flex items-center gap-2 rounded-xl bg-white/5 px-5 py-3 text-sm font-bold text-slate-300 ring-1 ring-white/10 transition-all hover:bg-white/10 hover:text-white hover:ring-blue-500/30 disabled:opacity-50"
             >
               {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4 transition-transform group-hover:scale-110" />}
               {copied ? '已复制' : '复制早报'}
@@ -65,14 +65,14 @@ export default function DailyReportPage() {
             <EmptyState message="暂无可生成日报的资讯" />
           ) : (
             <div className="space-y-8">
-              <section className="relative overflow-hidden rounded-3xl glass glow">
-                <div className="absolute inset-0 bg-gradient-to-br from-violet-500/10 via-transparent to-fuchsia-500/10" />
+              <section className="tech-card glow">
+                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-cyan-500/10" />
                 <div className="relative p-6">
-                  <div className="mb-4 flex items-center gap-2 text-purple-300">
+                  <div className="mb-4 flex items-center gap-2 text-blue-300">
                     <Bot className="h-5 w-5" />
                     <h2 className="text-lg font-bold">AI 生成总览</h2>
                     {provider && (
-                      <span className="rounded-full bg-purple-500/20 px-2 py-0.5 text-[10px] font-bold">
+                      <span className="rounded-full bg-blue-500/20 px-2 py-0.5 text-[10px] font-bold">
                         {provider === 'ai' ? '模型生成' : '规则摘要'}
                       </span>
                     )}
@@ -80,7 +80,7 @@ export default function DailyReportPage() {
                   <div className="whitespace-pre-line text-sm leading-7 text-slate-300">
                     {summaryLoading ? (
                       <span className="flex items-center gap-2">
-                        <Sparkles className="h-4 w-4 animate-pulse text-purple-400" />
+                        <Sparkles className="h-4 w-4 animate-pulse text-blue-400" />
                         正在生成日报...
                       </span>
                     ) : (
@@ -95,11 +95,11 @@ export default function DailyReportPage() {
                   const config = CATEGORY_CONFIG[category]
 
                   return (
-                    <div key={category} className="relative overflow-hidden rounded-3xl glass glow-hover transition-all duration-500 hover:scale-[1.01]">
-                      <div className="absolute inset-0 bg-gradient-to-br from-violet-500/5 via-transparent to-fuchsia-500/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                    <div key={category} className="tech-card glow-hover transition-all duration-500 hover:scale-[1.01]">
+                      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-transparent to-cyan-500/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                       <div className="relative p-6">
                         <div className="mb-4 flex items-center gap-2">
-                          <span className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider ${config.color}`}>
+                          <span className={`tech-badge ${config.color}`}>
                             {config.icon} {config.label}
                           </span>
                         </div>
@@ -114,10 +114,10 @@ export default function DailyReportPage() {
                                 href={item.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="block rounded-xl border border-white/5 p-4 transition-all hover:border-purple-500/30 hover:bg-white/5"
+                                className="block rounded-xl border border-white/5 p-4 transition-all hover:border-blue-500/30 hover:bg-white/5"
                               >
                                 <div className="mb-1 flex items-center gap-2 text-xs text-slate-500">
-                                  <span className="font-bold text-purple-400">{index + 1}.</span>
+                                  <span className="font-bold text-blue-400">{index + 1}.</span>
                                   <span>{item.sourceLabel}</span>
                                 </div>
                                 <div className="text-sm font-bold text-white break-words">{item.chineseTitle !== item.title ? item.chineseTitle : item.title}</div>
@@ -135,10 +135,10 @@ export default function DailyReportPage() {
                 })}
               </section>
 
-              <section className="relative overflow-hidden rounded-3xl glass glow">
+              <section className="tech-card glow">
                 <div className="relative p-6">
                   <div className="mb-6 flex items-center gap-2 text-white">
-                    <Newspaper className="h-5 w-5 text-purple-400" />
+                    <Newspaper className="h-5 w-5 text-blue-400" />
                     <h2 className="text-lg font-bold">精选条目</h2>
                   </div>
 
@@ -149,7 +149,7 @@ export default function DailyReportPage() {
                         href={item.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-start justify-between gap-4 rounded-xl border border-white/5 p-4 transition-all hover:border-purple-500/30 hover:bg-white/5"
+                        className="flex items-start justify-between gap-4 rounded-xl border border-white/5 p-4 transition-all hover:border-blue-500/30 hover:bg-white/5"
                       >
                         <div className="min-w-0">
                           <div className="text-sm font-bold text-white">{item.chineseTitle}</div>

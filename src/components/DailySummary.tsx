@@ -31,12 +31,12 @@ export default function DailySummary({ items }: DailySummaryProps) {
 
   return (
     <div className="space-y-5">
-      <div className="relative overflow-hidden rounded-3xl glass glow">
-        <div className="absolute inset-0 bg-gradient-to-br from-violet-500/10 via-transparent to-fuchsia-500/10" />
+      <div className="tech-card glow">
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-cyan-500/10" />
         <div className="relative p-6">
           <div className="mb-6 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 shadow-lg shadow-purple-500/30">
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-600 shadow-lg shadow-blue-500/30">
                 <Zap className="h-5 w-5 text-white" />
               </div>
               <div>
@@ -48,7 +48,7 @@ export default function DailySummary({ items }: DailySummaryProps) {
             </div>
             <button
               onClick={handleCopyDigest}
-              className="group flex items-center gap-2 rounded-xl bg-white/5 px-4 py-2 text-sm font-medium text-slate-300 ring-1 ring-white/10 transition-all hover:bg-white/10 hover:text-white hover:ring-purple-500/30"
+              className="group flex items-center gap-2 rounded-xl bg-white/5 px-4 py-2 text-sm font-medium text-slate-300 ring-1 ring-white/10 transition-all hover:bg-white/10 hover:text-white hover:ring-blue-500/30"
             >
               {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4 transition-transform group-hover:scale-110" />}
               {copied ? '已复制' : '复制日报'}
@@ -58,14 +58,14 @@ export default function DailySummary({ items }: DailySummaryProps) {
           <div className="grid gap-6 sm:grid-cols-2">
             <div>
               <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-                <TrendingUp className="h-4 w-4 text-violet-400" />
+                <TrendingUp className="h-4 w-4 text-blue-400" />
                 热门话题
               </div>
               <div className="flex flex-wrap gap-2">
                 {trendingTags.map(({ tag, count }) => (
                   <span
                     key={tag}
-                    className="rounded-full bg-gradient-to-r from-violet-500/20 to-purple-500/20 px-3 py-1.5 text-xs font-bold text-purple-300 ring-1 ring-purple-500/20 transition-all hover:from-violet-500/30 hover:to-purple-500/30 hover:ring-purple-500/40"
+                    className="rounded-full bg-gradient-to-r from-blue-500/20 to-cyan-500/20 px-3 py-1.5 text-xs font-bold text-blue-300 ring-1 ring-blue-500/20 transition-all hover:from-blue-500/30 hover:to-cyan-500/30 hover:ring-blue-500/40"
                   >
                     #{tag} ({count})
                   </span>
@@ -75,7 +75,7 @@ export default function DailySummary({ items }: DailySummaryProps) {
 
             <div>
               <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-                <Rocket className="h-4 w-4 text-fuchsia-400" />
+                <Rocket className="h-4 w-4 text-cyan-400" />
                 来源分布
               </div>
               <div className="space-y-2">
@@ -84,7 +84,7 @@ export default function DailySummary({ items }: DailySummaryProps) {
                     <span className="w-20 text-xs font-medium text-slate-400">{source}</span>
                     <div className="h-2 flex-1 rounded-full bg-white/10">
                       <div
-                        className="h-2 rounded-full bg-gradient-to-r from-violet-500 to-purple-500 transition-all duration-1000"
+                        className="h-2 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 transition-all duration-1000"
                         style={{ width: `${percentage}%` }}
                       />
                     </div>
@@ -95,12 +95,12 @@ export default function DailySummary({ items }: DailySummaryProps) {
             </div>
           </div>
 
-          <div className="mt-6 rounded-2xl border border-purple-500/20 bg-gradient-to-br from-purple-500/10 to-violet-500/10 p-5">
+          <div className="mt-6 tech-card border-blue-500/20 bg-gradient-to-br from-blue-500/10 to-cyan-500/10 p-5">
             <div className="mb-3 flex items-center gap-2">
-              <Bot className="h-5 w-5 text-purple-400" />
-              <span className="text-sm font-bold text-purple-300">AI 今日总览</span>
+              <Bot className="h-5 w-5 text-blue-400" />
+              <span className="text-sm font-bold text-blue-300">AI 今日总览</span>
               {provider && (
-                <span className="rounded-full bg-purple-500/20 px-2 py-0.5 text-[10px] font-bold text-purple-300">
+                <span className="rounded-full bg-blue-500/20 px-2 py-0.5 text-[10px] font-bold text-blue-300">
                   {provider === 'ai' ? '模型生成' : '规则摘要'}
                 </span>
               )}
@@ -108,7 +108,7 @@ export default function DailySummary({ items }: DailySummaryProps) {
             <p className="whitespace-pre-line text-sm leading-7 text-slate-300">
               {loading ? (
                 <span className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 animate-pulse text-purple-400" />
+                  <Sparkles className="h-4 w-4 animate-pulse text-blue-400" />
                   正在生成今日总览...
                 </span>
               ) : (
@@ -133,11 +133,11 @@ function ChannelSummaryCard({ summary }: { summary: ChannelSummary }) {
   const [expanded, setExpanded] = useState(false)
 
   return (
-    <div className="group relative overflow-hidden rounded-2xl glass glow-hover transition-all duration-500 hover:scale-[1.02]">
-      <div className="absolute inset-0 bg-gradient-to-br from-violet-500/5 via-transparent to-fuchsia-500/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+    <div className="tech-card glow-hover transition-all duration-500 hover:scale-[1.02]">
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-transparent to-cyan-500/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
       <div className="relative p-5">
         <div className="mb-3 flex items-center justify-between">
-          <span className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${sourceConfig.color}`}>
+          <span className={`tech-badge ${sourceConfig.color}`}>
             {sourceConfig.icon} {sourceConfig.label}
           </span>
           <span className="text-xs font-bold text-slate-500">{summary.topItems.length}条</span>
@@ -149,7 +149,7 @@ function ChannelSummaryCard({ summary }: { summary: ChannelSummary }) {
 
         <button
           onClick={() => setExpanded(!expanded)}
-          className="text-xs font-bold text-purple-400 transition-colors hover:text-purple-300"
+          className="text-xs font-bold text-blue-400 transition-colors hover:text-blue-300"
         >
           {expanded ? '收起' : '展开详情'}
         </button>
@@ -162,7 +162,7 @@ function ChannelSummaryCard({ summary }: { summary: ChannelSummary }) {
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block truncate text-xs text-slate-400 transition-colors hover:text-purple-300"
+                className="block truncate text-xs text-slate-400 transition-colors hover:text-blue-300"
               >
                 {idx + 1}. {item.chineseTitle || item.title}
               </a>

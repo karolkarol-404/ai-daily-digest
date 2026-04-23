@@ -25,8 +25,8 @@ export default function CategoryFilter({ active, onChange, counts }: CategoryFil
           onClick={() => onChange(cat.key)}
           className={`relative flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold uppercase tracking-wider transition-all ${
             active === cat.key
-              ? 'bg-gradient-to-r from-violet-500 to-purple-600 text-white shadow-lg shadow-purple-500/25'
-              : 'glass text-slate-400 hover:text-white hover:bg-white/10'
+              ? 'tech-button-active'
+              : 'tech-button'
           }`}
         >
           <span className="text-sm">{cat.icon}</span>
